@@ -20,6 +20,11 @@ class ConfigurationProvider(ABC):
         """Return True if the key exists."""
         ...
 
+    @abstractmethod
+    def keys(self) -> list[str]:
+        """Return all keys known to this provider."""
+        ...
+
     @property
     @abstractmethod
     def priority(self) -> int:

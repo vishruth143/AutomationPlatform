@@ -1,10 +1,10 @@
-from dataclasses import dataclass
+from enum import IntEnum
 
 
-@dataclass(frozen=True, slots=True)
-class ConfigurationSource:
-    """Represents a configuration source."""
+class ConfigurationSource(IntEnum):
+    """Configuration source precedence."""
 
-    name: str
-    priority: int
-    enabled: bool = True
+    DEFAULT = 0
+    FILE = 10
+    ENVIRONMENT = 20
+    COMMAND_LINE = 30

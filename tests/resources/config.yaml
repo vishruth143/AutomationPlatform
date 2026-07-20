@@ -1,0 +1,8 @@
+application:
+  name: UAP
+
+browser: chromium
+
+timeout: 30
+
+headless: true
