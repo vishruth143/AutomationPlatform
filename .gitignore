@@ -21,6 +21,10 @@ htmlcov/
 dist/
 build/
 
+# Test reports and logs (generated per run)
+reports/
+**/reports/
+
 # Editor / OS
 .vscode/*
 !.vscode/extensions.json

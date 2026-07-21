@@ -1,0 +1,3 @@
+ui:
+  base_url: https://practicetestautomation.com
+  headless: true

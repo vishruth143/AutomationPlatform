@@ -21,3 +21,13 @@ def test_get_nested_value() -> None:
     provider.load()
 
     assert provider.get("application.name") == "UAP"
+
+
+def test_has_supports_nested_keys() -> None:
+    provider = YamlConfigurationProvider("tests/resources/config.yaml")
+
+    provider.load()
+
+    assert provider.has("application.name") is True
+    assert provider.has("application.missing") is False
+    assert provider.has("missing_top_level.name") is False
