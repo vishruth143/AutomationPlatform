@@ -1,0 +1,42 @@
+[project]
+name = "uap-ui-playwright-adapter"
+version = "0.1.0"
+description = "Playwright-based UI adapter for practicetestautomation.com, plugging into the UAP Framework Core"
+readme = "README.md"
+requires-python = ">=3.13"
+
+dependencies = [
+    "uap",
+    "playwright>=1.48",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4",
+    "pytest-html>=4.1",
+]
+
+[tool.uv.sources]
+uap = { path = "../..", editable = true }
+
+[tool.uv]
+package = false
+
+[build-system]
+requires = ["uv_build>=0.11.29,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "--html=reports/report.html --self-contained-html"
+log_file = "reports/pytest.log"
+log_file_level = "INFO"
+log_file_format = "%(asctime)s %(levelname)-8s %(name)s: %(message)s"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
